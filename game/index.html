@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card duel under the Ninth Bell</title>
+<meta name="description" content="Emberfall Duel: an original two-duelist card game. Chain same-suit cards, guard with thorns, drain with gloom, and silence the Warden of Cinders.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- Opponent row: Warden panel, face-down hand, round/turn readout -->
+  <header id="top-row">
+    <section class="duelist-panel" id="opp-panel">
+      <div class="panel-head">
+        <span class="portrait portrait-warden" aria-hidden="true">♜</span>
+        <div>
+          <div class="duelist-name" id="opp-name">Warden of Cinders</div>
+          <div class="duelist-title" id="opp-title">keeper of the Ninth Bell</div>
+        </div>
+        <span class="armor-badge" id="opp-armor">⛨ 0</span>
+      </div>
+      <div class="life-track"><div class="life-bar foe" id="opp-life-bar"></div>
+        <span class="life-num" id="opp-life-num">24 / 24</span></div>
+      <div class="panel-foot">
+        <span class="energy" id="opp-energy"></span>
+        <span class="deck-count" id="opp-deck"></span>
+      </div>
+    </section>
+
+    <div id="opp-hand" aria-label="Opponent hand (face down)"></div>
+
+    <section id="match-panel">
+      <div id="round-label">ROUND 1</div>
+      <div id="turn-label" class="turn-label yours">YOUR TURN</div>
+      <button type="button" id="mute-button" title="Mute (M)" aria-label="Toggle sound">🔊</button>
+    </section>
+  </header>
+
+  <!-- Arena row: last played cards, chain meter, log, end-turn -->
+  <main id="arena-row">
+    <div class="arena-side">
+      <div class="arena-label">WARDEN PLAYED</div>
+      <div id="arena-opp"></div>
+    </div>
+    <div id="arena-center">
+      <div id="chain-meter"></div>
+      <div id="duel-log" aria-live="polite"></div>
+      <div id="hint-line"></div>
+    </div>
+    <div class="arena-side">
+      <div class="arena-label">YOU PLAYED</div>
+      <div id="arena-you"></div>
+    </div>
+    <button type="button" id="end-turn">END TURN<span>Space</span></button>
+  </main>
+
+  <!-- Player row: your panel and your hand -->
+  <footer id="bottom-row">
+    <section class="duelist-panel" id="you-panel">
+      <div class="panel-head">
+        <span class="portrait portrait-you" aria-hidden="true">⚔</span>
+        <div>
+          <div class="duelist-name" id="you-name">You</div>
+          <div class="duelist-title" id="you-title">the Ashen Challenger</div>
+        </div>
+        <span class="armor-badge" id="you-armor">⛨ 0</span>
+      </div>
+      <div class="life-track"><div class="life-bar hero" id="you-life-bar"></div>
+        <span class="life-num" id="you-life-num">24 / 24</span></div>
+      <div class="panel-foot">
+        <span class="energy" id="you-energy"></span>
+        <span class="deck-count" id="you-deck"></span>
+      </div>
+    </section>
+    <div id="your-hand" aria-label="Your hand"></div>
+  </footer>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="overlay">
+    <div class="title-left">
+      <div class="title-kicker">A CARD DUEL UNDER THE NINTH BELL</div>
+      <h1>EMBERFALL<br><span>DUEL</span></h1>
+      <p class="title-sub">Outplay the Warden of Cinders. Chain same-suit cards to
+        stoke your damage, guard with thorns, mend with the tide, feed on gloom —
+        first to 0 life falls.</p>
+      <button type="button" id="play-button">▶&nbsp; PLAY THE DUEL</button>
+      <div class="title-rules">
+        <span><b>3 energy</b> a turn · <b>5 cards</b> in hand · <b>24 life</b> each</span>
+        <span>Click a card or press <b>1–7</b> · <b>Space</b> ends your turn</span>
+      </div>
+    </div>
+    <div id="title-cards" aria-hidden="true"></div>
+  </section>
+
+  <!-- End screen -->
+  <section id="end-screen" class="overlay hidden">
+    <div class="end-card">
+      <div id="end-title" class="end-title won">VICTORY</div>
+      <p id="end-subtitle"></p>
+      <div id="end-stats"></div>
+      <button type="button" id="again-button">↻&nbsp; DUEL AGAIN</button>
+      <div class="title-rules"><span>or press <b>R</b> for a rematch with a fresh shuffle</span></div>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
